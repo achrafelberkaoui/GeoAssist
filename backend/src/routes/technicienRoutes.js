@@ -11,10 +11,16 @@ const {
   modifierMaDisponibilite,
   consulterMonProfil,
 } = require("../controllers/technicienController");
+const {
+  rechercherProches,
+  prendreEnCharge,
+} = require("../controllers/technicienController");
 
 router.use(protegerRoute, autoriserRole("technicien"));
 router.patch("/me/position", enregistrerPosition);
 router.patch("/me/disponibilite", modifierMaDisponibilite);
 router.get("/mon-profil", consulterMonProfil);
+router.get("/proches", rechercherProches);
+router.patch("/interventions/:id/prendre-en-charge", prendreEnCharge);
 
 module.exports = router;

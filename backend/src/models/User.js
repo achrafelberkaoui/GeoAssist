@@ -35,6 +35,11 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    
+    missionActive: {
+      type: Boolean,
+      default: false,
+    },
 
     position: {
       type: geoPointSchema,
