@@ -113,7 +113,6 @@ const getMonProfil = async (technicienId) => {
     email: technicien.email,
     role: technicien.role,
     disponibilite: technicien.disponibilite,
-    missionsActives: technicien.missionActive,
     position: technicien.position || null,
     positionUpdatedAt: technicien.positionUpdatedAt,
     missionsActives,
@@ -355,6 +354,9 @@ const getMesMissions = async (technicienId) => {
 };
 
 const demarrerMission = async (technicienId, interventionId) => {
+  if (!verifierObjectId(interventionId)) {
+    throw new Error("INTERVENTION_ID_INVALIDE");
+  }
   const intervention = await Intervention.findOneAndUpdate(
     {
       _id: interventionId,
