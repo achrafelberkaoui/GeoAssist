@@ -191,9 +191,53 @@ const ajouterObservation = async (interventionId, userId, role, contenu) => {
   throw new Error("AJOUT_OBSERVATION_IMPOSSIBLE");
 };
 
+const consulterHistorique = async (interventionId, userId, role) => {
+  if (!verifierObjectId(interventionId)) {
+    throw new Error("INTERVENTION_ID_INVALIDE");
+  }
+
+  const intervention = await Intervention.findById(interventionId).populate(
+    "historique.acteur",
+    "nom email role",
+  );
+
+  if (!intervention) {
+    throw new Error("INTERVENTION_NOT_FOUND");
+  }
+
+  const clientAutorise =
+    role === "client" && intervention.client.toString() === userId.toString();
+
+  const technicienAutorise =
+    role === "technicien" &&
+    intervention.technicien &&
+    intervention.technicien.toString() === userId.toString();
+
+  if (!clientAutorise && !technicienAutorise) {
+    throw new Error("ACCES_INTERDIT");
+  }
+
+  const historique = intervention.historique
+    .slice()
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+  return {
+    intervention: {
+      id: intervention._id,
+      titre: intervention.titre,
+      statutActuel: intervention.statut,
+      dateCreation: intervention.createdAt,
+      dateCloture: intervention.dateCloture,
+    },
+    total: historique.length,
+    historique,
+  };
+};
+
 module.exports = {
   signalerPanne,
   getMesInterventions,
   getDetailIntervention,
   ajouterObservation,
+  consulterHistorique,
 };

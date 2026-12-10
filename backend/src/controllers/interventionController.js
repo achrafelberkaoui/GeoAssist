@@ -151,9 +151,49 @@ const ajouterObservation = async (req, res) => {
   }
 };
 
+const consulterHistorique = async (req, res) => {
+  try {
+    const result = await interventionService.consulterHistorique(
+      req.params.id,
+      req.user.id,
+      req.user.role,
+    );
+
+    return res.status(200).json({
+      message: "Historique recupere avec succes",
+      data: result,
+    });
+  } catch (error) {
+    if (error.message === "INTERVENTION_ID_INVALIDE") {
+      return res.status(400).json({
+        message: "Identifiant intervention invalide",
+      });
+    }
+
+    if (error.message === "INTERVENTION_NOT_FOUND") {
+      return res.status(404).json({
+        message: "Intervention introuvable",
+      });
+    }
+
+    if (error.message === "ACCES_INTERDIT") {
+      return res.status(403).json({
+        message: "Vous ne participez pas a cette intervention",
+      });
+    }
+
+    console.error(error);
+
+    return res.status(500).json({
+      message: "Erreur lors de la recuperation de l'historique",
+    });
+  }
+};
+
 module.exports = {
   signalerPanne,
   getMesInterventions,
   getDetailIntervention,
   ajouterObservation,
+  consulterHistorique,
 };
