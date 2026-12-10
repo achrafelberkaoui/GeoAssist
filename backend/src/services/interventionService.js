@@ -118,8 +118,82 @@ const getDetailIntervention = async (clientId, interventionId) => {
   return intervention;
 };
 
+const ajouterObservation = async (interventionId, userId, role, contenu) => {
+  if (typeof contenu !== "string" || !contenu.trim()) {
+    throw new Error("NOTE_VIDE");
+  }
+
+  const texte = contenu.trim();
+
+  if (texte.length > 1000) {
+    throw new Error("NOTE_TROP_LONGUE");
+  }
+
+  if (!/^[a-fA-F0-9]{24}$/.test(interventionId)) {
+    throw new Error("INTERVENTION_ID_INVALIDE");
+  }
+
+  let filtreAutorisation;
+
+  if (role === "client") {
+    filtreAutorisation = { client: userId };
+  } else if (role === "technicien") {
+    filtreAutorisation = { technicien: userId };
+  } else {
+    throw new Error("ACCES_INTERDIT");
+  }
+
+  const intervention = await Intervention.findOneAndUpdate(
+    {
+      _id: new mongoose.Types.ObjectId(interventionId),
+      ...filtreAutorisation,
+      statut: { $ne: "terminee" },
+    },
+    {
+      $push: {
+        notes: {
+          texte: texte,
+          auteur: userId,
+          date: new Date(),
+        },
+      },
+    },
+    {
+      new: true,
+      runValidators: true,
+    },
+  ).populate("notes.auteur", "nom role");
+
+  if (intervention) {
+    return intervention;
+  }
+
+  const interventionExistante = await Intervention.findById(interventionId);
+
+  if (!interventionExistante) {
+    throw new Error("INTERVENTION_NOT_FOUND");
+  }
+
+  if (interventionExistante.statut === "terminee") {
+    throw new Error("INTERVENTION_CLOTUREE");
+  }
+
+  const autorise =
+    (role === "client" &&
+      interventionExistante.client.toString() === userId.toString()) ||
+    (role === "technicien" &&
+      interventionExistante.technicien?.toString() === userId.toString());
+
+  if (!autorise) {
+    throw new Error("ACCES_INTERDIT");
+  }
+
+  throw new Error("AJOUT_OBSERVATION_IMPOSSIBLE");
+};
+
 module.exports = {
   signalerPanne,
   getMesInterventions,
   getDetailIntervention,
+  ajouterObservation,
 };

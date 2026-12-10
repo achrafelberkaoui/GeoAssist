@@ -103,8 +103,57 @@ const getDetailIntervention = async (req, res) => {
   }
 };
 
+const ajouterObservation = async (req, res) => {
+  try {
+    const intervention = await interventionService.ajouterObservation(
+      req.params.id,
+      req.user.id,
+      req.user.role,
+      req.body.texte,
+    );
+
+    return res.status(201).json({
+      message: "Observation ajoutee avec succes",
+      data: intervention,
+    });
+  } catch (error) {
+    if (
+      error.message === "NOTE_VIDE" ||
+      error.message === "NOTE_TROP_LONGUE" ||
+      error.message === "INTERVENTION_ID_INVALIDE"
+    ) {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
+    if (error.message === "INTERVENTION_NOT_FOUND") {
+      return res.status(404).json({
+        message: "Intervention introuvable",
+      });
+    }
+
+    if (error.message === "ACCES_INTERDIT") {
+      return res.status(403).json({
+        message: "Vous n'etes pas autorise a ajouter une observation",
+      });
+    }
+
+    if (error.message === "INTERVENTION_CLOTUREE") {
+      return res.status(409).json({
+        message: "Impossible d'ajouter une observation apres la cloture",
+      });
+    }
+
+    return res.status(500).json({
+      message: "Erreur lors de l'ajout de l'observation",
+    });
+  }
+};
+
 module.exports = {
   signalerPanne,
   getMesInterventions,
   getDetailIntervention,
+  ajouterObservation,
 };

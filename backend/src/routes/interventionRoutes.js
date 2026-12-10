@@ -11,14 +11,12 @@ const {
   signalerPanne,
   getMesInterventions,
   getDetailIntervention,
+  ajouterObservation
 } = require("../controllers/interventionController");
 
-router.use(protegerRoute, autoriserRole("client"));
-
-router.post("/", signalerPanne);
-
-router.get("/mes-interventions", getMesInterventions);
-
-router.get("/:id", getDetailIntervention);
+router.post("/", protegerRoute, autoriserRole("client"), signalerPanne);
+router.get("/mes-interventions", protegerRoute, autoriserRole("client"), getMesInterventions);
+router.get("/:id", protegerRoute, autoriserRole("client"), getDetailIntervention);
+router.post("/:id/observations", protegerRoute, autoriserRole("client", "technicien"), ajouterObservation);
 
 module.exports = router;
