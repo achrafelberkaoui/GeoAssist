@@ -1,12 +1,8 @@
-const {
-  enregistrerMaPosition,
-  modifierDisponibilite,
-  getMonProfil,
-} = require("../services/technicienService");
+const technicienService = require("../services/technicienService");
 
 const enregistrerPosition = async (req, res) => {
   try {
-    const resultat = await enregistrerMaPosition(
+    const resultat = await technicienService.enregistrerMaPosition(
       req.user.id,
       req.body.position,
     );
@@ -44,7 +40,7 @@ const enregistrerPosition = async (req, res) => {
 
 const modifierMaDisponibilite = async (req, res) => {
   try {
-    const resultat = await modifierDisponibilite(
+    const resultat = await technicienService.modifierDisponibilite(
       req.user.id,
       req.body.disponibilite,
     );
@@ -84,7 +80,7 @@ const modifierMaDisponibilite = async (req, res) => {
 
 const consulterMonProfil = async (req, res) => {
   try {
-    const resultat = await getMonProfil(req.user.id);
+    const resultat = await technicienService.getMonProfil(req.user.id);
 
     return res.status(200).json({
       message: "Profil technicien recupere avec succes",
@@ -238,10 +234,88 @@ const prendreEnCharge = async (req, res) => {
   }
 };
 
+const consulterMesMissions = async (req, res) => {
+  try {
+    const result = await technicienService.getMesMissions(req.user.id);
+
+    return res.status(200).json({
+      message: "Missions recuperees avec succes",
+      data: result,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Erreur lors de la recuperation des missions",
+    });
+  }
+};
+
+const demarrerMaMission = async (req, res) => {
+  try {
+    const intervention = await technicienService.demarrerMission(
+      req.user.id,
+      req.params.id,
+    );
+
+    return res.status(200).json({
+      message: "Mission demarree avec succes",
+      data: intervention,
+    });
+  } catch (error) {
+    if (error.message === "MISSION_NOT_FOUND") {
+      return res.status(404).json({
+        message: "Mission introuvable ou non affectee a ce technicien",
+      });
+    }
+
+    if (error.message === "TRANSITION_STATUT_INVALIDE") {
+      return res.status(409).json({
+        message: "Impossible de demarrer cette mission avec son statut actuel",
+      });
+    }
+
+    return res.status(500).json({
+      message: "Erreur lors du demarrage de la mission",
+    });
+  }
+};
+
+const terminerMaMission = async (req, res) => {
+  try {
+    const intervention = await technicienService.terminerMission(
+      req.user.id,
+      req.params.id,
+    );
+
+    return res.status(200).json({
+      message: "Mission terminee avec succes",
+      data: intervention,
+    });
+  } catch (error) {
+    if (error.message === "MISSION_NOT_FOUND") {
+      return res.status(404).json({
+        message: "Mission introuvable ou non affectee a ce technicien",
+      });
+    }
+
+    if (error.message === "TRANSITION_STATUT_INVALIDE") {
+      return res.status(409).json({
+        message: "Impossible de terminer une mission qui n'est pas en cours",
+      });
+    }
+
+    return res.status(500).json({
+      message: "Erreur lors de la cloture de la mission",
+    });
+  }
+};
+
 module.exports = {
   enregistrerPosition,
   modifierMaDisponibilite,
   consulterMonProfil,
   rechercherProches,
   prendreEnCharge,
+  consulterMesMissions,
+  demarrerMaMission,
+  terminerMaMission,
 };

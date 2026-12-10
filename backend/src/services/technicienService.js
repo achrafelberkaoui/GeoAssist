@@ -113,6 +113,7 @@ const getMonProfil = async (technicienId) => {
     email: technicien.email,
     role: technicien.role,
     disponibilite: technicien.disponibilite,
+    missionsActives: technicien.missionActive,
     position: technicien.position || null,
     positionUpdatedAt: technicien.positionUpdatedAt,
     missionsActives,
@@ -339,10 +340,126 @@ const prendreEnChargeIntervention = async (
   }
 };
 
+const getMesMissions = async (technicienId) => {
+  const missions = await Intervention.find({
+    technicien: technicienId,
+  })
+    .populate("site", "nom adresse")
+    .populate("secteur", "code libelle")
+    .sort({ updatedAt: -1 });
+
+  return {
+    total: missions.length,
+    missions,
+  };
+};
+
+const demarrerMission = async (technicienId, interventionId) => {
+  const intervention = await Intervention.findOneAndUpdate(
+    {
+      _id: interventionId,
+      technicien: technicienId,
+      statut: "affectee",
+    },
+    {
+      $set: {
+        statut: "en_cours",
+      },
+      $push: {
+        historique: {
+          statut: "en_cours",
+          acteur: technicienId,
+          date: new Date(),
+        },
+      },
+    },
+    {
+      new: true,
+      runValidators: true,
+    },
+  )
+    .populate("site", "nom adresse")
+    .populate("secteur", "code libelle");
+
+  if (!intervention) {
+    const existe = await Intervention.exists({
+      _id: interventionId,
+      technicien: technicienId,
+    });
+
+    if (!existe) {
+      throw new Error("MISSION_NOT_FOUND");
+    }
+
+    throw new Error("TRANSITION_STATUT_INVALIDE");
+  }
+
+  return intervention;
+};
+
+const terminerMission = async (technicienId, interventionId) => {
+  const intervention = await Intervention.findOneAndUpdate(
+    {
+      _id: interventionId,
+      technicien: technicienId,
+      statut: "en_cours",
+    },
+    {
+      $set: {
+        statut: "terminee",
+        dateCloture: new Date(),
+      },
+      $push: {
+        historique: {
+          statut: "terminee",
+          acteur: technicienId,
+          date: new Date(),
+        },
+      },
+    },
+    {
+      new: true,
+      runValidators: true,
+    },
+  )
+    .populate("site", "nom adresse")
+    .populate("secteur", "code libelle");
+
+  if (!intervention) {
+    const existe = await Intervention.exists({
+      _id: interventionId,
+      technicien: technicienId,
+    });
+
+    if (!existe) {
+      throw new Error("MISSION_NOT_FOUND");
+    }
+
+    throw new Error("TRANSITION_STATUT_INVALIDE");
+  }
+
+  await User.updateOne(
+    {
+      _id: technicienId,
+      role: "technicien",
+    },
+    {
+      $set: {
+        missionActive: false,
+      },
+    },
+  );
+
+  return intervention;
+};
+
 module.exports = {
   enregistrerMaPosition,
   modifierDisponibilite,
   getMonProfil,
   rechercherInterventionsProches,
   prendreEnChargeIntervention,
+  getMesMissions,
+  demarrerMission,
+  terminerMission,
 };
