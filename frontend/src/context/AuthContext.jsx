@@ -13,7 +13,7 @@ export const AuthProvider = ({ children }) => {
       try {
         const response = await getCurrentUser();
 
-        setUser(response.data ?? response.user ?? response);
+        setUser(response.user);
       } catch (error) {
         setUser(null);
       } finally {
@@ -25,15 +25,12 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (credentials) => {
-    await loginUser(credentials);
 
-    const response = await getCurrentUser();
+    const response = await loginUser(credentials);
 
-    const currentUser = response.data ?? response.user ?? response;
+    setUser(response.user);
 
-    setUser(currentUser);
-
-    return currentUser;
+    return response.user;
   };
 
   const logout = async () => {
