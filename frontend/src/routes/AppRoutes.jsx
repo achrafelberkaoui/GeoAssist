@@ -11,6 +11,7 @@ import TechnicienDashboardPage from "../pages/technicien/TechnicienDashboardPage
 
 import PlaceholderPage from "../pages/errors/PlaceholderPage";
 import NotFoundPage from "../pages/errors/NotFoundPage";
+import MesSitesPage from "../pages/client/MesSitesPage";
 
 const RootRedirect = () => {
   const { user, loading } = useAuth();
@@ -44,15 +45,7 @@ const AppContent = () => {
         <Route path="/client" element={<AppLayout />}>
           <Route index element={<ClientDashboardPage />} />
 
-          <Route
-            path="sites"
-            element={
-              <PlaceholderPage
-                title="Mes sites"
-                description="Consultez et gérez vos sites."
-              />
-            }
-          />
+          <Route path="sites" element={<MesSitesPage />} />
 
           <Route
             path="interventions"
