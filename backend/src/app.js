@@ -8,8 +8,6 @@ const interventionRoutes = require("./routes/interventionRoutes");
 const technicienRoutes = require("./routes/technicienRoutes");
 const statistiqueRoutes = require("./routes/statistiqueRoutes");
 const app = express();
-app.use(cors());
-
 app.use(
   cors({
     origin: "http://localhost:5173",

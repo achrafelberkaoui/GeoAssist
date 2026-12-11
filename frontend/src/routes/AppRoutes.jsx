@@ -1,0 +1,140 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import { AuthProvider, useAuth } from "../context/AuthContext";
+
+import ProtectedRoute from "./ProtectedRoute";
+import AppLayout from "../components/layout/AppLayout";
+
+import LoginPage from "../pages/auth/LoginPage";
+import ClientDashboardPage from "../pages/client/ClientDashboardPage";
+import TechnicienDashboardPage from "../pages/technicien/TechnicienDashboardPage";
+
+import PlaceholderPage from "../pages/errors/PlaceholderPage";
+import NotFoundPage from "../pages/errors/NotFoundPage";
+
+const RootRedirect = () => {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="loading-screen">
+        <div className="loader"></div>
+        <p>Chargement de GeoAssist...</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return (
+    <Navigate to={user.role === "client" ? "/client" : "/technicien"} replace />
+  );
+};
+
+const AppContent = () => {
+  return (
+    <Routes>
+      <Route path="/" element={<RootRedirect />} />
+
+      <Route path="/login" element={<LoginPage />} />
+
+      <Route element={<ProtectedRoute allowedRoles={["client"]} />}>
+        <Route path="/client" element={<AppLayout />}>
+          <Route index element={<ClientDashboardPage />} />
+
+          <Route
+            path="sites"
+            element={
+              <PlaceholderPage
+                title="Mes sites"
+                description="Consultez et gérez vos sites."
+              />
+            }
+          />
+
+          <Route
+            path="interventions"
+            element={
+              <PlaceholderPage
+                title="Mes interventions"
+                description="Consultez et filtrez vos signalements."
+              />
+            }
+          />
+
+          <Route
+            path="interventions/nouvelle"
+            element={
+              <PlaceholderPage
+                title="Signaler une panne"
+                description="Créez une nouvelle demande d'intervention."
+              />
+            }
+          />
+
+          <Route
+            path="statistiques"
+            element={
+              <PlaceholderPage
+                title="Statistiques"
+                description="Consultez vos indicateurs par secteur."
+              />
+            }
+          />
+        </Route>
+      </Route>
+
+      <Route element={<ProtectedRoute allowedRoles={["technicien"]} />}>
+        <Route path="/technicien" element={<AppLayout />}>
+          <Route index element={<TechnicienDashboardPage />} />
+
+          <Route
+            path="position"
+            element={
+              <PlaceholderPage
+                title="Ma position"
+                description="Enregistrez votre position géographique."
+              />
+            }
+          />
+
+          <Route
+            path="proches"
+            element={
+              <PlaceholderPage
+                title="Interventions proches"
+                description="Recherchez les interventions disponibles."
+              />
+            }
+          />
+
+          <Route
+            path="missions"
+            element={
+              <PlaceholderPage
+                title="Mes missions"
+                description="Consultez et gérez vos missions."
+              />
+            }
+          />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+};
+
+const AppRoutes = () => {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </BrowserRouter>
+  );
+};
+
+export default AppRoutes;

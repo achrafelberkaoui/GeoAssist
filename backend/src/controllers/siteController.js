@@ -17,7 +17,6 @@ const createSite = async (req, res) => {
       });
     }
 
-    console.log(error.message);
     if (error.message === "LOCALISATION_INVALIDE") {
       return res.status(400).json({
         message: "Coordonnees geographiques invalides",
