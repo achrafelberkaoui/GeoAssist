@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Building2, MapPin, Plus, RefreshCw } from "lucide-react";
 
 import { getMesSites } from "../../services/siteService";
-
+import SiteLocationMap from "../../components/maps/SiteLocationMap";
 import "./MesSitesPage.css";
 
 const MesSitesPage = () => {
@@ -12,7 +12,7 @@ const MesSitesPage = () => {
   const [sites, setSites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-console.log(sites);
+  const [selectedSite, setSelectedSite] = useState(null);
 
   const fetchSites = async () => {
     try {
@@ -45,7 +45,6 @@ console.log(sites);
       </div>
     );
   }
-
   return (
     <div className="mes-sites-page">
       <div className="sites-header">
@@ -123,10 +122,38 @@ console.log(sites);
                     {site.secteur?.libelle || "Secteur non renseigné"}
                   </span>
                 </div>
+                <button
+                  className="view-map-button"
+                  onClick={() => setSelectedSite(site)}
+                >
+                  <MapPin size={17} />
+                  Voir sur la carte
+                </button>
+                <button
+                  className="edit-site-button"
+                  onClick={() => navigate(`/client/sites/${site._id}/modifier`)}
+                >
+                  Modifier le site
+                </button>
               </div>
             ))}
           </div>
         </>
+      )}
+      {selectedSite && (
+        <div className="map-modal-overlay">
+          <div className="map-modal">
+            <div className="map-modal-header">
+              <h2>{selectedSite.nom}</h2>
+
+              <button onClick={() => setSelectedSite(null)}>✕</button>
+            </div>
+
+            <p>{selectedSite.adresse}</p>
+
+            <SiteLocationMap site={selectedSite} />
+          </div>
+        </div>
       )}
     </div>
   );

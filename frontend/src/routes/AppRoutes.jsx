@@ -13,7 +13,7 @@ import PlaceholderPage from "../pages/errors/PlaceholderPage";
 import NotFoundPage from "../pages/errors/NotFoundPage";
 import MesSitesPage from "../pages/client/MesSitesPage";
 import NouveauSitePage from "../pages/client/NouveauSitePage";
-
+import ModifierSitePage from "../pages/client/ModifierSitePage";
 const RootRedirect = () => {
   const { user, loading } = useAuth();
 
@@ -48,6 +48,7 @@ const AppContent = () => {
 
           <Route path="sites" element={<MesSitesPage />} />
           <Route path="sites/nouveau" element={<NouveauSitePage />} />
+          <Route path="sites/:id/modifier" element={<ModifierSitePage />} />
           <Route
             path="interventions"
             element={

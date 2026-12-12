@@ -66,11 +66,23 @@ const createSite = async (clientId, data) => {
 };
 
 const getMySites = async (clientId) => {
-  return await Site.find({
+  const sites = await Site.find({
     client: clientId,
   })
     .populate("secteur", "code libelle")
     .sort({ createdAt: -1 });
+  const sitesAvecStatus = await Promise.all(
+    sites.map(async (site) => {
+      const nbrIntervention = await Intervention.countDocuments({
+        site: site._id,
+      });
+      return {
+        ...site.toObject(),
+        geoModifiable: nbrIntervention === 0,
+      };
+    }),
+  );
+  return sitesAvecStatus;
 };
 
 const updateSite = async (clientId, siteId, data) => {
