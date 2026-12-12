@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Building2, MapPin, Plus, RefreshCw } from "lucide-react";
+import {
+  AlertTriangle,
+  Building2,
+  MapPin,
+  Plus,
+  RefreshCw,
+} from "lucide-react";
 
 import { getMesSites } from "../../services/siteService";
 import SiteLocationMap from "../../components/maps/SiteLocationMap";
@@ -100,42 +106,58 @@ const MesSitesPage = () => {
 
           <div className="sites-grid">
             {sites.map((site) => (
-              <div className="site-card" key={site._id || site.id}>
-                <div className="site-card-header">
+              <article className="site-card" key={site._id || site.id}>
+                <div className="site-card-top">
                   <div className="site-icon">
-                    <Building2 size={22} />
+                    <Building2 size={23} />
+                  </div>
+
+                  <span className="site-sector-badge">
+                    {site.secteur?.libelle || "Sans secteur"}
+                  </span>
+                </div>
+
+                <div className="site-card-content">
+                  <h3>{site.nom}</h3>
+
+                  <div className="site-info">
+                    <MapPin size={17} />
+                    <span>{site.adresse || "Adresse non renseignée"}</span>
                   </div>
                 </div>
 
-                <h3>{site.nom}</h3>
+                <div className="site-secondary-actions">
+                  <button
+                    className="site-action-button"
+                    onClick={() => setSelectedSite(site)}
+                  >
+                    <MapPin size={16} />
+                    Voir sur la carte
+                  </button>
 
-                <div className="site-info">
-                  <MapPin size={17} />
-
-                  <span>{site.adresse || "Adresse non renseignée"}</span>
+                  <button
+                    className="site-action-button"
+                    onClick={() =>
+                      navigate(`/client/sites/${site._id}/modifier`)
+                    }
+                  >
+                    <Building2 size={16} />
+                    Modifier
+                  </button>
                 </div>
 
-                <div className="site-sector">
-                  <span className="sector-label">Secteur</span>
-
-                  <span className="sector-name">
-                    {site.secteur?.libelle || "Secteur non renseigné"}
-                  </span>
-                </div>
                 <button
-                  className="view-map-button"
-                  onClick={() => setSelectedSite(site)}
+                  className="report-fault-button"
+                  onClick={() =>
+                    navigate("/client/interventions/nouvelle", {
+                      state: { siteId: site._id },
+                    })
+                  }
                 >
-                  <MapPin size={17} />
-                  Voir sur la carte
+                  <AlertTriangle size={17} />
+                  Signaler une panne
                 </button>
-                <button
-                  className="edit-site-button"
-                  onClick={() => navigate(`/client/sites/${site._id}/modifier`)}
-                >
-                  Modifier le site
-                </button>
-              </div>
+              </article>
             ))}
           </div>
         </>

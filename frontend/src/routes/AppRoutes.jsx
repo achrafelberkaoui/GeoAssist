@@ -14,6 +14,7 @@ import NotFoundPage from "../pages/errors/NotFoundPage";
 import MesSitesPage from "../pages/client/MesSitesPage";
 import NouveauSitePage from "../pages/client/NouveauSitePage";
 import ModifierSitePage from "../pages/client/ModifierSitePage";
+import SignalerPannePage from "../pages/client/SignalerPannePage";
 const RootRedirect = () => {
   const { user, loading } = useAuth();
 
@@ -61,12 +62,7 @@ const AppContent = () => {
 
           <Route
             path="interventions/nouvelle"
-            element={
-              <PlaceholderPage
-                title="Signaler une panne"
-                description="Créez une nouvelle demande d'intervention."
-              />
-            }
+            element={<SignalerPannePage />}
           />
 
           <Route

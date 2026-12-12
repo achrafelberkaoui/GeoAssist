@@ -1,7 +1,15 @@
+/* ========================================
+   PAGE MES SITES
+======================================== */
+
 .mes-sites-page {
     width: 100%;
     padding: 28px;
 }
+
+/* ========================================
+   EN-TÊTE
+======================================== */
 
 .sites-header {
     display: flex;
@@ -14,13 +22,17 @@
 .sites-header h1 {
     color: #172554;
     font-size: 28px;
+    font-weight: 700;
     margin: 0 0 8px;
 }
 
 .sites-header p {
     color: #64748b;
     margin: 0;
+    font-size: 14px;
 }
+
+/* Bouton ajouter un site */
 
 .add-site-button {
     display: inline-flex;
@@ -41,53 +53,104 @@
     background: #1d4ed8;
 }
 
+/* ========================================
+   NOMBRE DE SITES
+======================================== */
+
 .sites-count {
     margin-bottom: 18px;
     color: #475569;
     font-weight: 600;
+    font-size: 14px;
 }
+
+/* ========================================
+   GRILLE DES CARTES
+======================================== */
 
 .sites-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill,
+            minmax(280px, 1fr));
+    gap: 22px;
 }
 
+/* ========================================
+   CARTE SITE
+======================================== */
+
 .site-card {
+    display: flex;
+    flex-direction: column;
     padding: 22px;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
     background: white;
-    transition: box-shadow 0.2s, transform 0.2s;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        border-color 0.2s;
 }
 
 .site-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    border-color: #bfdbfe;
 }
 
-.site-card-header {
+/* ========================================
+   EN-TÊTE DE LA CARTE
+======================================== */
+
+.site-card-top {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 18px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
 }
 
-.site-icon,
-.empty-icon {
+.site-icon {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 48px;
     height: 48px;
+    flex-shrink: 0;
     border-radius: 12px;
     background: #eff6ff;
     color: #2563eb;
 }
 
-.site-card h3 {
+/* Badge secteur */
+
+.site-sector-badge {
+    max-width: 65%;
+    padding: 7px 12px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   INFORMATIONS DU SITE
+======================================== */
+
+.site-card-content {
+    flex: 1;
+    min-height: 105px;
+}
+
+.site-card-content h3 {
     color: #172554;
-    font-size: 18px;
-    margin: 0 0 14px;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 13px;
+    overflow-wrap: anywhere;
 }
 
 .site-info {
@@ -96,36 +159,80 @@
     gap: 9px;
     color: #64748b;
     font-size: 14px;
-    margin-bottom: 20px;
+    line-height: 1.5;
+    margin-bottom: 15px;
 }
 
 .site-info svg {
     flex-shrink: 0;
     color: #2563eb;
+    margin-top: 1px;
 }
 
-.site-sector {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    padding-top: 15px;
+/* ========================================
+   ACTIONS SECONDAIRES
+======================================== */
+
+.site-secondary-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
     border-top: 1px solid #e2e8f0;
 }
 
-.sector-label {
-    color: #94a3b8;
-    font-size: 12px;
-}
-
-.sector-name {
-    width: fit-content;
-    padding: 6px 10px;
-    border-radius: 20px;
-    background: #eff6ff;
-    color: #1d4ed8;
+.site-action-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #475569;
     font-size: 13px;
     font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
 }
+
+.site-action-button:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+/* ========================================
+   ACTION PRINCIPALE : SIGNALER PANNE
+======================================== */
+
+.report-fault-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.report-fault-button:hover {
+    background: #1d4ed8;
+}
+
+/* ========================================
+   ÉTAT VIDE
+======================================== */
 
 .sites-empty {
     display: flex;
@@ -140,6 +247,17 @@
     text-align: center;
 }
 
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 15px;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
 .sites-empty h2 {
     color: #172554;
     margin: 18px 0 8px;
@@ -151,6 +269,10 @@
     line-height: 1.6;
     margin: 0 0 22px;
 }
+
+/* ========================================
+   CHARGEMENT
+======================================== */
 
 .sites-loading {
     display: flex;
@@ -176,6 +298,10 @@
     }
 }
 
+/* ========================================
+   ERREUR
+======================================== */
+
 .sites-error {
     display: flex;
     justify-content: space-between;
@@ -188,6 +314,10 @@
     color: #b91c1c;
 }
 
+.sites-error p {
+    margin: 0;
+}
+
 .sites-error button {
     display: inline-flex;
     align-items: center;
@@ -198,6 +328,10 @@
     font-weight: 600;
     cursor: pointer;
 }
+
+/* ========================================
+   MODALE CARTE LEAFLET
+======================================== */
 
 .map-modal-overlay {
     position: fixed;
@@ -214,46 +348,78 @@
     background: white;
     width: 100%;
     max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
     padding: 24px;
     border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
 }
 
 .map-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
     margin-bottom: 12px;
 }
 
+.map-modal-header h2 {
+    color: #172554;
+    font-size: 20px;
+    margin: 0;
+}
+
 .map-modal-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
     border: none;
+    border-radius: 8px;
     background: #f1f5f9;
-    padding: 8px 12px;
-    border-radius: 6px;
+    color: #475569;
+    font-size: 18px;
     cursor: pointer;
+}
+
+.map-modal-header button:hover {
+    background: #e2e8f0;
+}
+
+.map-modal p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 15px;
 }
 
 .map-modal .site-map-container {
+    width: 100%;
     height: 450px;
     margin-top: 15px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
 }
 
-.edit-site-button {
-    width: 100%;
-    margin-top: 10px;
-    padding: 11px;
-    border: 1px solid #2563eb;
-    border-radius: 8px;
-    background: white;
-    color: #2563eb;
-    font-weight: 600;
-    cursor: pointer;
+/* ========================================
+   RESPONSIVE TABLETTE
+======================================== */
+
+@media (max-width: 900px) {
+    .mes-sites-page {
+        padding: 22px;
+    }
+
+    .sites-grid {
+        grid-template-columns: repeat(auto-fill,
+                minmax(250px, 1fr));
+    }
 }
 
-.edit-site-button:hover {
-    background: #2563eb;
-    color: white;
-}
+/* ========================================
+   RESPONSIVE MOBILE
+======================================== */
 
 @media (max-width: 650px) {
     .mes-sites-page {
@@ -265,12 +431,37 @@
         flex-direction: column;
     }
 
+    .sites-header h1 {
+        font-size: 24px;
+    }
+
     .add-site-button {
         width: 100%;
+    }
+
+    .sites-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .site-card {
+        padding: 18px;
     }
 
     .sites-error {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .map-modal-overlay {
+        padding: 10px;
+    }
+
+    .map-modal {
+        padding: 16px;
+    }
+
+    .map-modal .site-map-container {
+        height: 350px;
     }
 }
