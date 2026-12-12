@@ -15,6 +15,8 @@ import MesSitesPage from "../pages/client/MesSitesPage";
 import NouveauSitePage from "../pages/client/NouveauSitePage";
 import ModifierSitePage from "../pages/client/ModifierSitePage";
 import SignalerPannePage from "../pages/client/SignalerPannePage";
+import MesSignalementsPage from "../pages/client/MesSignalementsPage";
+import DetailInterventionPage from "../pages/client/DetailInterventionPage";
 const RootRedirect = () => {
   const { user, loading } = useAuth();
 
@@ -50,15 +52,8 @@ const AppContent = () => {
           <Route path="sites" element={<MesSitesPage />} />
           <Route path="sites/nouveau" element={<NouveauSitePage />} />
           <Route path="sites/:id/modifier" element={<ModifierSitePage />} />
-          <Route
-            path="interventions"
-            element={
-              <PlaceholderPage
-                title="Mes interventions"
-                description="Consultez et filtrez vos signalements."
-              />
-            }
-          />
+          <Route path="interventions" element={<MesSignalementsPage />} />
+          <Route path="interventions/:id" element={<DetailInterventionPage  />} />
 
           <Route
             path="interventions/nouvelle"

@@ -128,7 +128,7 @@ const SignalerPannePage = () => {
       <div className="report-header">
         <button
           className="report-back-button"
-          onClick={() => navigate("/client/sites")}
+          onClick={() => navigate("/client/interventions")}
         >
           <ArrowLeft size={18} />
           Retour
@@ -231,7 +231,7 @@ const SignalerPannePage = () => {
           <button
             type="button"
             className="report-cancel-button"
-            onClick={() => navigate("/client/sites")}
+            onClick={() => navigate("/client/interventions")}
           >
             Annuler
           </button>

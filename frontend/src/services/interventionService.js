@@ -7,6 +7,24 @@ export const signalerPanne = async (panneData) => {
   });
 };
 
-export const getMesInterventions = async () => {
-  return await apiFetch("/interventions/mes-interventions");
+export const getMesInterventions = async (filters = {}) => {
+  const params = new URLSearchParams();
+
+  if (filters.statut) {
+    params.append("statut", filters.statut);
+  }
+
+  if (filters.secteur) {
+    params.append("secteur", filters.secteur);
+  }
+
+  const query = params.toString();
+
+  return await apiFetch(
+    `/interventions/mes-interventions${query ? `?${query}` : ""}`,
+  );
+};
+
+export const getInterventionById = async (id) => {
+  return await apiFetch(`/interventions/${id}`);
 };
