@@ -1,0 +1,245 @@
+.technicien-disponibilite-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.disponibilite-header h1 {
+    margin: 0 0 8px;
+    color: #172554;
+    font-size: 28px;
+}
+
+.disponibilite-header p {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.disponibilite-card {
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.disponibilite-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.disponibilite-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    color: #2563eb;
+    background: #eff6ff;
+    border-radius: 12px;
+}
+
+.disponibilite-card-header h2 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 19px;
+}
+
+.disponibilite-card-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.disponibilite-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 28px;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.disponibilite-status.available {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+.disponibilite-status.unavailable {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+.status-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.disponibilite-description {
+    margin: 14px 0 25px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.disponibilite-switch-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.disponibilite-switch-container strong {
+    color: #172554;
+    font-size: 15px;
+}
+
+.disponibilite-switch-container p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.disponibilite-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 54px;
+    height: 30px;
+    padding: 3px;
+    border: none;
+    border-radius: 30px;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.disponibilite-switch.active {
+    background: #16a34a;
+}
+
+.disponibilite-switch span {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.disponibilite-switch.active span {
+    transform: translateX(24px);
+}
+
+.disponibilite-switch:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.disponibilite-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.disponibilite-alert p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.disponibilite-alert.error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.disponibilite-alert.success {
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.mission-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+}
+
+.mission-information-icon {
+    color: #2563eb;
+    flex-shrink: 0;
+}
+
+.mission-information h3 {
+    margin: 0 0 8px;
+    color: #1e40af;
+    font-size: 15px;
+}
+
+.mission-information p {
+    margin: 0;
+    color: #1e40af;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.disponibilite-saving,
+.disponibilite-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.disponibilite-saving {
+    justify-content: flex-start;
+    margin-top: 18px;
+}
+
+.disponibilite-loading {
+    min-height: 300px;
+}
+
+.spin {
+    animation: disponibilite-spin 1s linear infinite;
+}
+
+@keyframes disponibilite-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .technicien-disponibilite-page {
+        padding: 16px;
+    }
+
+    .disponibilite-card {
+        padding: 18px;
+    }
+
+    .disponibilite-switch-container {
+        align-items: flex-start;
+    }
+}

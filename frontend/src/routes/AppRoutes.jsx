@@ -18,6 +18,8 @@ import SignalerPannePage from "../pages/client/SignalerPannePage";
 import MesSignalementsPage from "../pages/client/MesSignalementsPage";
 import DetailInterventionPage from "../pages/client/DetailInterventionPage";
 import TechnicienPositionPage from "../pages/technicien/TechnicienPositionPage";
+import TechnicienDisponibilitePage from "../pages/technicien/TechnicienDisponibilitePage";
+import DisponibiliteGuard from "../components/technicien/DisponibiliteGuard";
 const RootRedirect = () => {
   const { user, loading } = useAuth();
 
@@ -81,14 +83,19 @@ const AppContent = () => {
           <Route index element={<TechnicienDashboardPage />} />
 
           <Route path="position" element={<TechnicienPositionPage />} />
-
+          <Route
+            path="disponibilite"
+            element={<TechnicienDisponibilitePage />}
+          />
           <Route
             path="proches"
             element={
-              <PlaceholderPage
-                title="Interventions proches"
-                description="Recherchez les interventions disponibles."
-              />
+              <DisponibiliteGuard>
+                <PlaceholderPage
+                  title="Interventions proches"
+                  description="Recherchez les interventions disponibles."
+                />
+              </DisponibiliteGuard>
             }
           />
 

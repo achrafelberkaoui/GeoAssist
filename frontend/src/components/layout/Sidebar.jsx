@@ -7,6 +7,7 @@ import {
   Search,
   Wrench,
   Navigation,
+  Power,
   X,
 } from "lucide-react";
 
@@ -55,6 +56,11 @@ const technicianLinks = [
     label: "Mes missions",
     path: "/technicien/missions",
     icon: Wrench,
+  },
+  {
+    label: "Ma Disponibilite",
+    path: "/technicien/disponibilite",
+    icon: Power,
   },
 ];
 

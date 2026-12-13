@@ -15,3 +15,10 @@ export const updateMaPosition = async (position) => {
     }),
   });
 };
+
+export const modifierMaDisponibilite = async (disponibilite) => {
+  return await apiFetch("/techniciens/me/disponibilite", {
+    method: "PATCH",
+    body: JSON.stringify({ disponibilite }),
+  });
+};
