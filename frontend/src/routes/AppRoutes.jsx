@@ -23,6 +23,7 @@ import DisponibiliteGuard from "../components/technicien/DisponibiliteGuard";
 import InterventionsProchesPage from "../pages/technicien/InterventionsProchesPage";
 import MesMissionsPage from "../pages/technicien/MesMissionsPage";
 import InterventionJournalPage from "../pages/InterventionJournalPage";
+import StatistiquesSecteursPage from "../pages/client/StatistiquesSecteursPage";
 const RootRedirect = () => {
   const { user, loading } = useAuth();
 
@@ -76,10 +77,7 @@ const AppContent = () => {
           <Route
             path="statistiques"
             element={
-              <PlaceholderPage
-                title="Statistiques"
-                description="Consultez vos indicateurs par secteur."
-              />
+              <StatistiquesSecteursPage />
             }
           />
         </Route>
