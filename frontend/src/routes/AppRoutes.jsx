@@ -20,6 +20,7 @@ import DetailInterventionPage from "../pages/client/DetailInterventionPage";
 import TechnicienPositionPage from "../pages/technicien/TechnicienPositionPage";
 import TechnicienDisponibilitePage from "../pages/technicien/TechnicienDisponibilitePage";
 import DisponibiliteGuard from "../components/technicien/DisponibiliteGuard";
+import InterventionsProchesPage from "../pages/technicien/InterventionsProchesPage";
 const RootRedirect = () => {
   const { user, loading } = useAuth();
 
@@ -91,10 +92,7 @@ const AppContent = () => {
             path="proches"
             element={
               <DisponibiliteGuard>
-                <PlaceholderPage
-                  title="Interventions proches"
-                  description="Recherchez les interventions disponibles."
-                />
+                <InterventionsProchesPage />
               </DisponibiliteGuard>
             }
           />

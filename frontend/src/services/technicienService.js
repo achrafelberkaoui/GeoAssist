@@ -22,3 +22,19 @@ export const modifierMaDisponibilite = async (disponibilite) => {
     body: JSON.stringify({ disponibilite }),
   });
 };
+
+export const rechercherInterventionsProches = async (rayon) => {
+  return await apiFetch(
+    `/techniciens/proches?rayon=${encodeURIComponent(rayon)}`
+  );
+};
+
+export const prendreEnChargeIntervention = async (id, rayon) => {
+  return await apiFetch(
+    `/techniciens/interventions/${id}/prendre-en-charge`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ rayon }),
+    }
+  );
+};

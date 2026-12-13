@@ -210,6 +210,7 @@ const rechercherInterventionsProches = async (technicienId, rayon) => {
         description: 1,
         statut: 1,
         dateCreation: 1,
+        localisation: 1,
         site: {
           _id: "$site._id",
           nom: "$site.nom",
