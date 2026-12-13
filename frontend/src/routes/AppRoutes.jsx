@@ -17,6 +17,7 @@ import ModifierSitePage from "../pages/client/ModifierSitePage";
 import SignalerPannePage from "../pages/client/SignalerPannePage";
 import MesSignalementsPage from "../pages/client/MesSignalementsPage";
 import DetailInterventionPage from "../pages/client/DetailInterventionPage";
+import TechnicienPositionPage from "../pages/technicien/TechnicienPositionPage";
 const RootRedirect = () => {
   const { user, loading } = useAuth();
 
@@ -53,7 +54,10 @@ const AppContent = () => {
           <Route path="sites/nouveau" element={<NouveauSitePage />} />
           <Route path="sites/:id/modifier" element={<ModifierSitePage />} />
           <Route path="interventions" element={<MesSignalementsPage />} />
-          <Route path="interventions/:id" element={<DetailInterventionPage  />} />
+          <Route
+            path="interventions/:id"
+            element={<DetailInterventionPage />}
+          />
 
           <Route
             path="interventions/nouvelle"
@@ -76,15 +80,7 @@ const AppContent = () => {
         <Route path="/technicien" element={<AppLayout />}>
           <Route index element={<TechnicienDashboardPage />} />
 
-          <Route
-            path="position"
-            element={
-              <PlaceholderPage
-                title="Ma position"
-                description="Enregistrez votre position géographique."
-              />
-            }
-          />
+          <Route path="position" element={<TechnicienPositionPage />} />
 
           <Route
             path="proches"
