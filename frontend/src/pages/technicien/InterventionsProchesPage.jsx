@@ -233,7 +233,7 @@ export default function InterventionsProchesPage() {
           <div>
             <strong>Vous avez déjà une mission active.</strong>
             <p>Terminez votre mission actuelle avant d'en prendre une autre.</p>
-            <a href="/technicien/mes-missions">Consulter mes missions</a>
+            <a href="/technicien/missions">Consulter mes missions</a>
           </div>
         </div>
       )}

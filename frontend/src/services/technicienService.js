@@ -38,3 +38,24 @@ export const prendreEnChargeIntervention = async (id, rayon) => {
     }
   );
 };
+export const getMesMissions = async () => {
+  return await apiFetch("/techniciens/mes-missions");
+};
+
+export const demarrerMaMission = async (id) => {
+  return await apiFetch(
+    `/techniciens/missions/${id}/demarrer`,
+    {
+      method: "PATCH",
+    }
+  );
+};
+
+export const terminerMaMission = async (id) => {
+  return await apiFetch(
+    `/techniciens/missions/${id}/terminer`,
+    {
+      method: "PATCH",
+    }
+  );
+};

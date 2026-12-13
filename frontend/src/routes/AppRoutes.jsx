@@ -21,6 +21,7 @@ import TechnicienPositionPage from "../pages/technicien/TechnicienPositionPage";
 import TechnicienDisponibilitePage from "../pages/technicien/TechnicienDisponibilitePage";
 import DisponibiliteGuard from "../components/technicien/DisponibiliteGuard";
 import InterventionsProchesPage from "../pages/technicien/InterventionsProchesPage";
+import MesMissionsPage from "../pages/technicien/MesMissionsPage";
 const RootRedirect = () => {
   const { user, loading } = useAuth();
 
@@ -97,15 +98,7 @@ const AppContent = () => {
             }
           />
 
-          <Route
-            path="missions"
-            element={
-              <PlaceholderPage
-                title="Mes missions"
-                description="Consultez et gérez vos missions."
-              />
-            }
-          />
+          <Route path="missions" element={<MesMissionsPage />} />
         </Route>
       </Route>
 
