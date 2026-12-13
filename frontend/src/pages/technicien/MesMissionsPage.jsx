@@ -8,6 +8,7 @@ import {
   RefreshCw,
   AlertCircle,
   ClipboardList,
+  History,
 } from "lucide-react";
 
 import {
@@ -17,6 +18,7 @@ import {
 } from "../../services/technicienService";
 
 import "./MesMissionsPage.css";
+import { Link } from "react-router-dom";
 
 const statuts = [
   { value: "toutes", label: "Toutes" },
@@ -306,6 +308,13 @@ export default function MesMissionsPage() {
                     </span>
                   </div>
                 )}
+                <Link
+                  to={`/technicien/interventions/${mission._id}/journal`}
+                  className="mission-journal-link"
+                >
+                  <History size={17} />
+                  Consulter le journal
+                </Link>
               </div>
 
               <div className="mission-actions">

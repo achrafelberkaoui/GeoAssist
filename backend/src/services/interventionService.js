@@ -97,19 +97,22 @@ const getMesInterventions = async (clientId, filtres) => {
   return interventions;
 };
 
-const getDetailIntervention = async (clientId, interventionId) => {
+const getDetailIntervention = async (userId, interventionId, role) => {
   if (!verifierObjectId(interventionId)) {
     throw new Error("INTERVENTION_ID_INVALIDE");
   }
+  const filtreAutorisation =
+    role === "client" ? { client: userId } : { technicien: userId };
+  console.log(filtreAutorisation);
 
   const intervention = await Intervention.findOne({
     _id: interventionId,
-    client: clientId,
+    ...filtreAutorisation,
   })
     .populate("site", "nom adresse")
     .populate("secteur", "code libelle")
     .populate("technicien", "nom email")
-    .populate("historique.acteur", "nom email");
+    .populate("historique.acteur", "nom email role");
 
   if (!intervention) {
     throw new Error("INTERVENTION_NOT_FOUND");

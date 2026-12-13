@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 
 import {
   ArrowLeft,
@@ -76,7 +76,7 @@ const DetailInterventionPage = () => {
           <AlertTriangle size={22} />
           <p>{error || "Signalement introuvable."}</p>
 
-          <button onClick={() => navigate("/client/signalements")}>
+          <button onClick={() => navigate("/client/interventions")}>
             Retour à mes signalements
           </button>
         </div>
@@ -100,7 +100,7 @@ const DetailInterventionPage = () => {
       <div className="detail-header">
         <button
           className="detail-back-button"
-          onClick={() => navigate("/client/signalements")}
+          onClick={() => navigate("/client/interventions")}
         >
           <ArrowLeft size={18} />
           Retour aux signalements
@@ -210,6 +210,10 @@ const DetailInterventionPage = () => {
                       <Clock size={14} />
                       {formatDate(item.date)}
                     </span>
+                    <Link to={`/client/interventions/${id}/journal`}>
+                      <History size={17} />
+                      Consulter le journal
+                    </Link>
                   </div>
                 </div>
               </div>

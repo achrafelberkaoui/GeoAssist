@@ -28,3 +28,18 @@ export const getMesInterventions = async (filters = {}) => {
 export const getInterventionById = async (id) => {
   return await apiFetch(`/interventions/${id}`);
 };
+
+export const getInterventionDetails = async (id) => {
+  return await apiFetch(`/interventions/${id}`);
+};
+
+export const getInterventionHistorique = async (id) => {
+  return await apiFetch(`/interventions/${id}/historique`);
+};
+
+export const ajouterObservation = async (id, texte) => {
+  return await apiFetch(`/interventions/${id}/observations`, {
+    method: "POST",
+    body: JSON.stringify({ texte }),
+  });
+};

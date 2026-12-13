@@ -25,7 +25,7 @@ router.get(
 router.get(
   "/:id",
   protegerRoute,
-  autoriserRole("client"),
+  autoriserRole("client", "technicien"),
   getDetailIntervention,
 );
 router.post(

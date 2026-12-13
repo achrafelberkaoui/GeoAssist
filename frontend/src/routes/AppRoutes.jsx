@@ -22,6 +22,7 @@ import TechnicienDisponibilitePage from "../pages/technicien/TechnicienDisponibi
 import DisponibiliteGuard from "../components/technicien/DisponibiliteGuard";
 import InterventionsProchesPage from "../pages/technicien/InterventionsProchesPage";
 import MesMissionsPage from "../pages/technicien/MesMissionsPage";
+import InterventionJournalPage from "../pages/InterventionJournalPage";
 const RootRedirect = () => {
   const { user, loading } = useAuth();
 
@@ -67,6 +68,10 @@ const AppContent = () => {
             path="interventions/nouvelle"
             element={<SignalerPannePage />}
           />
+          <Route
+            path="interventions/:id/journal"
+            element={<InterventionJournalPage />}
+          />
 
           <Route
             path="statistiques"
@@ -99,6 +104,10 @@ const AppContent = () => {
           />
 
           <Route path="missions" element={<MesMissionsPage />} />
+          <Route
+            path="interventions/:id/journal"
+            element={<InterventionJournalPage />}
+          />
         </Route>
       </Route>
 

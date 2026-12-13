@@ -76,6 +76,7 @@ const getDetailIntervention = async (req, res) => {
     const intervention = await interventionService.getDetailIntervention(
       req.user.id,
       req.params.id,
+      req.user.role
     );
 
     return res.status(200).json({
