@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 import {
   Building2,
   ClipboardList,
@@ -6,14 +8,64 @@ import {
   Clock3,
   Plus,
   ArrowUpRight,
+  BarChart3,
 } from "lucide-react";
 
 import PageHeader from "../../components/common/PageHeader";
 import StatCard from "../../components/common/StatCard";
 import { useAuth } from "../../context/AuthContext";
 
+import { getMesSites } from "../../services/siteService";
+import { getMesInterventions } from "../../services/interventionService";
+
 const ClientDashboardPage = () => {
   const { user } = useAuth();
+
+  const [statistiques, setStatistiques] = useState({
+    sites: 0,
+    interventions: 0,
+    terminees: 0,
+    enAttente: 0,
+  });
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const chargerDonnees = async () => {
+      try {
+        setLoading(true);
+
+        const [sitesResponse, interventionsResponse] = await Promise.all([
+          getMesSites(),
+          getMesInterventions(),
+        ]);
+
+        const sites = sitesResponse.data || [];
+        const interventions = interventionsResponse.data || [];
+
+        const terminees = interventions.filter(
+          (intervention) => intervention.statut === "terminee",
+        ).length;
+
+        const enAttente = interventions.filter(
+          (intervention) => intervention.statut === "a_prendre_en_charge",
+        ).length;
+
+        setStatistiques({
+          sites: sites.length,
+          interventions: interventions.length,
+          terminees,
+          enAttente,
+        });
+      } catch (error) {
+        console.error("Erreur chargement dashboard client :", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    chargerDonnees();
+  }, []);
 
   return (
     <div>
@@ -47,28 +99,28 @@ const ClientDashboardPage = () => {
       <section className="stats-grid">
         <StatCard
           title="Mes sites"
-          value="—"
+          value={loading ? "..." : statistiques.sites}
           description="Nombre de sites enregistrés"
           icon={Building2}
         />
 
         <StatCard
           title="Interventions"
-          value="—"
+          value={loading ? "..." : statistiques.interventions}
           description="Total de mes signalements"
           icon={ClipboardList}
         />
 
         <StatCard
           title="Terminées"
-          value="—"
+          value={loading ? "..." : statistiques.terminees}
           description="Interventions clôturées"
           icon={CheckCircle2}
         />
 
         <StatCard
           title="En attente"
-          value="—"
+          value={loading ? "..." : statistiques.enAttente}
           description="À prendre en charge"
           icon={Clock3}
         />
@@ -92,11 +144,9 @@ const ClientDashboardPage = () => {
               <ClipboardList size={28} />
             </div>
 
-            <h4>Aucune donnée chargée</h4>
-            <p>
-              Vos interventions apparaîtront ici après la connexion avec le
-              backend.
-            </p>
+            <h4>Consultez vos interventions</h4>
+
+            <p>Retrouvez le détail et le suivi de tous vos signalements.</p>
           </div>
         </div>
 
@@ -124,6 +174,19 @@ const ClientDashboardPage = () => {
             <div>
               <strong>Signaler une panne</strong>
               <span>Créer une nouvelle intervention</span>
+            </div>
+
+            <ArrowUpRight size={17} />
+          </Link>
+
+          <Link to="/client/statistiques" className="quick-action">
+            <div className="quick-action-icon">
+              <BarChart3 size={20} />
+            </div>
+
+            <div>
+              <strong>Statistiques par secteur</strong>
+              <span>Analyser les délais de résolution</span>
             </div>
 
             <ArrowUpRight size={17} />
